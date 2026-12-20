@@ -323,7 +323,7 @@
             <p class="desc">纯上游油气公司：跟踪季报里的油价、产量和暴利税，用一桶油拆账模型对账，并与国际石油公司按同口径比较每桶油的赚钱能力。</p>
 
             <div class="series"><h4>跟踪与同行对比</h4>
-                <a class="row" href="/invest/cnooc/" data-date="2026-12-14" data-title="中海油 · 2026 三季报跟踪与商业模式"><time>2026-12-14</time><span class="ti"><span>2026 三季报跟踪与商业模式：一桶油赚得多，靠的是什么</span><small>每桶盈利约为国际同行中位数的 2 倍（扣除再投资前），靠卖什么、卖在哪里，不靠成本最低；气价"卖得稳"，国内开发在油价暴跌时也不减。附风险、机会、资本支出有效性与 9 条可验证的预判。</small></span><span class="go">阅读 →</span></a>
+                <a class="row" href="/invest/cnooc/" data-date="2026-12-20" data-title="中海油：赚得稳，投得重，到手薄"><time>2026-12-20</time><span class="ti"><span>中海油：赚得稳，投得重，到手薄</span><small>一门有上下限的好生意，钱大多留在公司 · 2026 三季报跟踪、商业模式与股东回报</small></span><span class="go">阅读 →</span></a>
             </div>
         </div>
 
@@ -350,6 +350,10 @@
             <div class="series"><h4>首轮研究总结</h4>
                 <a class="row" href="/invest/gree-round1/" data-date="2026-09-22" data-title="格力首轮研究总结"><time>2026-09-22</time><span class="ti"><span>格力首轮研究总结：结论、估值框架与分析系统</span><small>走完一轮完整流程之后的复盘：经营判断、估值计算，以及分析系统自己出过的错。</small></span><span class="go">阅读 →</span></a>
             </div>
+        </div>
+        <div class="topic kb" data-xref>
+            <div class="topic-h"><h3>公共知识库</h3><span class="chip">持续更新</span></div>
+            <a class="row" href="/invest/knowledge/" data-date="2026-12-20" data-title="公共知识库 · 读财报的 28 张卡片"><time>2026-12-20</time><span class="ti"><span>公共知识库 · 读财报的 28 张卡片</span><small>看研报时容易忘的底层概念，每张卡一个知识点，各篇研究可链接到这里</small></span><span class="go">查看 →</span></a>
         </div>
         <div class="empty">下一个专题还在路上。</div>
     </section>
@@ -408,14 +412,14 @@
         function pages(sec) {
             var seen = {};
             document.querySelectorAll('#' + sec + ' a.row, #' + sec + ' .sub a').forEach(function (a) {
-                var s = a.closest('.series');
+                var s = a.closest('.series, .topic.kb');
                 if (s && s.hasAttribute('data-xref')) return;
                 seen[a.getAttribute('href')] = 1;
             });
             return Object.keys(seen).length;
         }
         var counts = {
-            research: n('#research .topic') + ' 个专题 · ' + pages('research') + ' 篇 →',
+            research: n('#research .topic:not(.kb)') + ' 个专题 · ' + pages('research') + ' 篇 →',
             market: pages('market') + ' 篇 →',
             notebook: '手记 37 篇 · 回望 22 条 →',
             tools: n('#tools a.tool') + ' 个 →'
